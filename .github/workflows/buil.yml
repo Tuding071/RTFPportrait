@@ -214,7 +214,7 @@ jobs:
         // Button panel (tune here)
         private val PANEL_HEIGHT = 300.dp
         private const val HOLD_BEFORE_REPEAT_MS = 2000L
-        private const val REPEAT_EVERY_MS = 500L
+        private const val REPEAT_EVERY_MS = 250L
 
         // ===== NEW: resume position storage (one entry per file/link, max 200, oldest dropped) =====
         private object ResumeStore {
@@ -678,7 +678,7 @@ jobs:
             }
         }
 
-        // Tap = one action. With repeat: hold 2s, then it fires every 500ms until released.
+        // Tap = one action. With repeat: hold 2s, then it fires every 250ms until released.
         @Composable
         private fun PadButton(
             text: String,
@@ -1432,6 +1432,8 @@ jobs:
                 if (showVideoInfo || promptMode == PROMPT_REPLAY) {
                     Text(
                         text = fileName,
+                        maxLines = 2,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                         style = TextStyle(
                             color = Color.White.copy(alpha = videoInfoTextAlpha),
                             fontSize = 15.sp,
@@ -1439,7 +1441,7 @@ jobs:
                         ),
                         modifier = Modifier
                             .align(Alignment.TopStart)
-                            .offset(x = 60.dp, y = 20.dp)
+                            .padding(start = 60.dp, top = 20.dp, end = 60.dp)
                             .background(Color.DarkGray.copy(alpha = videoInfoBackgroundAlpha))
                             .padding(horizontal = 16.dp, vertical = 6.dp)
                     )
