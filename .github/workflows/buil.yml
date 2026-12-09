@@ -213,7 +213,7 @@ jobs:
 
         // Button panel (tune here)
         private val PANEL_HEIGHT = 300.dp
-        private const val HOLD_BEFORE_REPEAT_MS = 2000L
+        private const val HOLD_BEFORE_REPEAT_MS = 1000L
         private const val REPEAT_EVERY_MS = 250L
 
         // ===== NEW: resume position storage (one entry per file/link, max 200, oldest dropped) =====
@@ -678,7 +678,7 @@ jobs:
             }
         }
 
-        // Tap = one action. With repeat: hold 2s, then it fires every 250ms until released.
+        // Tap = one action. With repeat: hold 1s, then it fires every 250ms until released.
         @Composable
         private fun PadButton(
             text: String,
